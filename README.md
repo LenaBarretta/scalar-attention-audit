@@ -8,23 +8,37 @@ Can a mixture of scalar softmax heads replace one attention head within a given 
 
 ## One layer, two different outcomes
 
-In BERT Mini layer 2 we evaluated 72 windows of 64 tokens each. The target was **at most 20% mean relative output error** over the windows. The input, values and output projection stayed fixed.
+We evaluated 72 dependent windows from three books in BERT Mini layer 2. Each window has 64 tokens. We kept the input, values and output projection fixed and asked whether the **mean relative error of the entire attention output** could stay within 20%.
 
-| Candidate | Result over 72 windows | What happens on individual windows |
-| --- | --- | --- |
-| Head 1 | **At least 22.06%** mean error, even if every other head can reroute | The lower bound exceeds 20% on 66 windows |
-| Head 4 | **14.69%** measured mean error with one shared four-component fit | 71 windows meet 20%. The maximum is 20.27% on Alice window 98 |
+For **head 1**, every scalar mixture has at least **22.06%** mean error, even if all other heads can change their routing. The [lower bound](https://github.com/LenaBarretta/scalar-attention-audit/blob/v0.1.1/paper/results/native.csv) exceeds 20% on 66 windows.
 
-Head 1 fails the mean budget for any number of scalar components in this model. The fit for head 4 meets the mean budget but misses a per-window requirement. These are local output comparisons. We did not measure end-to-end accuracy or speed. See the [lower bounds](https://github.com/LenaBarretta/scalar-attention-audit/blob/main/paper/results/native.csv) and [fitted errors](https://github.com/LenaBarretta/scalar-attention-audit/blob/main/paper/results/fitted.csv).
+For **head 4**, we measured the following replacements with the other heads fixed. The trained projections were fitted on earlier windows and frozen for evaluation.
 
-This repository accompanies Elena Raikova's manuscript *The Convex Hull of Scalar Softmax Attention*. The paper characterizes the closed convex hull of scalar attention tables on a fixed input. Propositions 16 and 18 and Theorem 17 give the tests and the copy-count example discussed below. The [paper snapshot](https://github.com/LenaBarretta/scalar-attention-audit/blob/main/paper/README.md) contains the experiments and certificates.
+| Replacement for head 4 | Mean output error | Maximum | Windows within 20% | Mean row TV |
+| --- | ---: | ---: | ---: | ---: |
+| Uniform attention | 28.01% | 34.01% | 0/72 | 36.86% |
+| One scalar head | 18.91% | 24.60% | 53/72 | 26.60% |
+| Four scalar heads, equal weights | 14.69% | 20.27% | 71/72 | 22.51% |
+| One width-four head, paired start | 13.13% | 19.39% | 72/72 | 19.59% |
+
+Uniform replacement gave the smallest error on head 4 among the four heads in this layer. The four-component fit roughly halved that error. Its attention probabilities still differed from the original by 22.51% in mean row total variation (TV).
+
+In a follow-up comparison using the same query and key parameter count, one ordinary width-four head gave lower output error on 69 of 72 windows and used one softmax instead of four. These are achieved errors on a frozen layer. We did not measure speed or downstream accuracy. See the [per-window data](https://github.com/LenaBarretta/scalar-attention-audit/blob/v0.1.1/paper/controls/results/windows.csv) and [comparison protocol](https://github.com/LenaBarretta/scalar-attention-audit/tree/v0.1.1/paper/controls).
+
+This repository accompanies Elena Raikova's manuscript *The Convex Hull of Scalar Softmax Attention*. The paper characterizes the closed convex hull of scalar attention tables on a fixed input. Propositions 16 and 18 and Theorem 17 give the tests and the copy-count example discussed below. Appendix A gives two eight-position targets showing that neither design can always replace the other with fixed projected values.
 
 ## Try it in Python
 
-Use Python 3.10 or later with a compatible NumPy. To install from a checkout, run the following commands.
+Install the [Python package](https://pypi.org/project/scalar-attention-audit/) with Python 3.10 or later.
 
 ```sh
-git clone https://github.com/LenaBarretta/scalar-attention-audit.git
+python3 -m pip install scalar-attention-audit
+```
+
+For the experiments, you can instead install from the versioned checkout.
+
+```sh
+git clone --branch v0.1.1 https://github.com/LenaBarretta/scalar-attention-audit.git
 cd scalar-attention-audit
 python3 -m pip install .
 ```
@@ -126,15 +140,20 @@ Omit `--boxes` for the shorter proof. The optional subdivision independently che
 
 ## Verify the paper
 
-The files in [paper/](https://github.com/LenaBarretta/scalar-attention-audit/tree/main/paper) match the ancillary files of the prepared TeX submission byte for byte. The first two commands use the Python 3.10+ standard library. The third needs NumPy. The pinned numerical environment in [paper/requirements.txt](https://github.com/LenaBarretta/scalar-attention-audit/blob/main/paper/requirements.txt) requires Python 3.12 or later. The original runs used Python 3.12.
+The [versioned research files](https://github.com/LenaBarretta/scalar-attention-audit/tree/v0.1.1/paper) match the 55 ancillary files of the prepared TeX submission byte for byte. The original 40 files retain their [v0.1.0 archive](https://doi.org/10.5281/zenodo.25605792) checksums. The 15 additional files in `paper/controls/` have a separate manifest. Where the comparison guide says `anc/`, use `paper/` in this checkout.
+
+Run these commands from the repository root. The first three need only the Python 3.10+ standard library. The unit tests also require NumPy.
 
 ```sh
 python3 -BS paper/native_check.py
 python3 -BS paper/verify_all.py
+python3 -IBS paper/controls/verify.py
 python3 -m unittest discover -s tests -v
 ```
 
-The first checks one archived native example with integer arithmetic. The second also checks all 21,600 local targets. For sources, training and deployment, see the [full protocol](https://github.com/LenaBarretta/scalar-attention-audit/blob/main/paper/README.md). Citation metadata is in [CITATION.cff](https://github.com/LenaBarretta/scalar-attention-audit/blob/main/CITATION.cff).
+The first checks a single BERT Mini window using integer arithmetic. The second checks the original certificates, including all 21,600 local targets. The third verifies the comparison data and the rational constants in Appendix A. The unit tests also verify the checksums of the new files.
+
+For training and deployment, see the [original protocol](https://github.com/LenaBarretta/scalar-attention-audit/blob/v0.1.1/paper/README.md) and [comparison guide](https://github.com/LenaBarretta/scalar-attention-audit/tree/v0.1.1/paper/controls). The [pinned numerical environment](https://github.com/LenaBarretta/scalar-attention-audit/blob/v0.1.1/paper/requirements.txt) requires Python 3.12 or later. The original runs used Python 3.12. See [CITATION.cff](https://github.com/LenaBarretta/scalar-attention-audit/blob/v0.1.1/CITATION.cff) for citation metadata.
 
 ### Regenerate the inputs
 

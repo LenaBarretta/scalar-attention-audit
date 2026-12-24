@@ -3,7 +3,7 @@ message: "If you use this tool in research, please cite the accompanying manuscr
 title: "Scalar Attention Audit"
 type: software
 license: MIT
-version: "0.1.0"
+version: "0.1.1"
 repository-code: "https://github.com/LenaBarretta/scalar-attention-audit"
 authors:
   - family-names: Raikova

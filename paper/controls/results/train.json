@@ -1,0 +1,62 @@
+{
+  "numpy": "2.5.3",
+  "scipy": "1.18.1",
+  "runs": {
+    "h4_d4_paired": {
+      "nit": 150,
+      "nfev": 167,
+      "sse": 1.3662809904700808,
+      "message": "STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT",
+      "initial_sse": 3.910357180854834
+    },
+    "h1_d4_paired": {
+      "nit": 150,
+      "nfev": 161,
+      "sse": 12.703095088747574,
+      "message": "STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT",
+      "initial_sse": 38.689211150595355
+    },
+    "h4_d4_svd": {
+      "nit": 150,
+      "nfev": 160,
+      "sse": 1.369752280776573,
+      "message": "STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT",
+      "initial_sse": 2.1561212508953025
+    },
+    "h1_d4_svd": {
+      "nit": 150,
+      "nfev": 154,
+      "sse": 13.847354082306754,
+      "message": "STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT",
+      "initial_sse": 25.05545863638315
+    },
+    "h1_d2_svd": {
+      "nit": 150,
+      "nfev": 162,
+      "sse": 30.04030961457589,
+      "message": "STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT",
+      "initial_sse": 37.963520063249625
+    },
+    "h4_d2_svd": {
+      "nit": 150,
+      "nfev": 165,
+      "sse": 2.1901844174727474,
+      "message": "STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT",
+      "initial_sse": 2.8726811435125046
+    },
+    "h4_d1_svd": {
+      "nit": 150,
+      "nfev": 171,
+      "sse": 3.1465590291201595,
+      "message": "STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT",
+      "initial_sse": 3.879162071759661
+    },
+    "h1_d1_svd": {
+      "nit": 150,
+      "nfev": 166,
+      "sse": 32.54045933444956,
+      "message": "STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT",
+      "initial_sse": 38.413112328896375
+    }
+  }
+}
