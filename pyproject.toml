@@ -1,0 +1,25 @@
+[build-system]
+requires = ["poetry-core>=2.2,<3"]
+build-backend = "poetry.core.masonry.api"
+
+[project]
+name = "scalar-attention-audit"
+version = "0.1.0"
+description = "Test whether scalar softmax mixtures can meet an attention error budget."
+authors = [{name = "Elena Raikova"}]
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+requires-python = ">=3.10"
+dependencies = ["numpy>=1.23"]
+
+[project.urls]
+Repository = "https://github.com/LenaBarretta/scalar-attention-audit"
+Issues = "https://github.com/LenaBarretta/scalar-attention-audit/issues"
+"Reproducibility guide" = "https://github.com/LenaBarretta/scalar-attention-audit/blob/main/paper/README.md"
+
+[project.scripts]
+scalar-attention-audit = "scalar_attention_audit.__main__:main"
+
+[tool.poetry]
+packages = [{ include = "scalar_attention_audit" }]

@@ -1,0 +1,13 @@
+__pycache__/
+*.py[cod]
+.DS_Store
+.venv/
+.pytest_cache/
+build/
+dist/
+*.egg-info/
+/paper/test/
+/paper/regenerated/
+/paper/native_run/
+/paper/refit/
+/scratch/

@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+message: "If you use this tool in research, please cite the accompanying manuscript."
+title: "Scalar Attention Audit"
+type: software
+license: MIT
+version: "0.1.0"
+repository-code: "https://github.com/LenaBarretta/scalar-attention-audit"
+authors:
+  - family-names: Raikova
+    given-names: Elena
+    affiliation: Independent Researcher
+preferred-citation:
+  type: unpublished
+  title: "The Convex Hull of Scalar Softmax Attention"
+  authors:
+    - family-names: Raikova
+      given-names: Elena
+  year: 2026
+  notes: "Manuscript"
